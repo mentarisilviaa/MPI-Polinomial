@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLINOMIAL – MPI Matematika SMA Kelas XII</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Fraunces:ital,wght@0,600;1,500&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--co:#E94B43;--pk:#EF4B91;--tq:#20B8B5;--mu:#E9B52F;--or:#E97835;--sg:#789B70;--bl:#354C9A;--pu:#542A78;--cr:#FFF0D8;--br:#432B27}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--br);background:var(--cr) radial-gradient(circle,#e9b52f33 2px,transparent 2.5px) 0 0/22px 22px;line-height:1.6}
+h1,h2,h3{font-family:'Fredoka','Cooper Black',cursive;margin:.2em 0}
+.sub{font-family:'Fraunces',Georgia,serif;font-style:italic}
+#top{position:sticky;top:0;z-index:5;background:var(--br);color:var(--cr);padding:6px 12px;display:flex;gap:10px;align-items:center;font-size:.85rem}
+#top button{background:var(--mu);border:0;border-radius:20px;padding:4px 12px;font-weight:700;cursor:pointer;color:var(--br)}
+#bar{flex:1;height:10px;background:#fff3;border-radius:6px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tq),var(--mu),var(--pk));transition:.5s}
+.page{display:none;max-width:900px;margin:18px auto;padding:22px;position:relative;animation:in .5s}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(20px) rotate(-.4deg)}to{opacity:1;transform:none}}
+.card{background:#fffaf0;border:4px solid var(--br);border-radius:18px;box-shadow:8px 8px 0 var(--bl);padding:20px;margin:14px 0;position:relative}
+.card:before{content:"";position:absolute;inset:6px;border:2px dashed var(--co);border-radius:12px;pointer-events:none;opacity:.5}
+.card>*{position:relative}
+#home{text-align:center;min-height:85vh;display:none;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--mu) 0 7.5deg,var(--or) 7.5deg 15deg);border:6px solid var(--br);border-radius:24px;box-shadow:10px 10px 0 var(--pu)}
+#home.on{display:flex}
+.poster{background:var(--cr);border:6px double var(--br);border-radius:50% 50% 20px 20px/30% 30% 20px 20px;padding:40px 28px;max-width:560px}
+.poster h1{font-size:clamp(2.6rem,10vw,5rem);color:var(--co);text-shadow:4px 4px 0 var(--bl);letter-spacing:2px}
+.btn{font-family:'Fredoka';font-size:1.05rem;background:var(--co);color:#fff;border:3px solid var(--br);border-radius:30px;padding:9px 22px;cursor:pointer;box-shadow:4px 4px 0 var(--br);margin:4px;transition:.15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--br)}.btn.b{background:var(--bl)}.btn.t{background:var(--tq)}.btn.p{background:var(--pu)}.btn.y{background:var(--mu);color:var(--br)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.menu .btn{padding:22px 10px;font-size:1.2rem;border-radius:18px;transform:rotate(-1deg)}
+.menu .btn:nth-child(even){transform:rotate(1deg)}
+.fl{position:absolute;width:90px;height:90px;pointer-events:none;opacity:.9}
+.tl{top:-14px;left:-14px}.tr{top:-14px;right:-14px;transform:scaleX(-1)}
+.m{font-family:'Fraunces',serif;font-size:1.15rem;background:#fff;border-left:6px solid var(--tq);padding:8px 14px;margin:8px 0;overflow-x:auto}
+.ex{background:#fdf0c8;border:2px solid var(--mu);border-radius:12px;padding:10px 14px;margin:10px 0}
+.tag{display:inline-block;background:var(--pk);color:#fff;border-radius:12px;padding:0 10px;font-size:.8rem;font-weight:700}
+table{border-collapse:collapse;margin:8px 0}td,th{border:2px solid var(--br);padding:4px 10px;text-align:center}th{background:var(--tq);color:#fff}
+.nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.step{display:none;animation:in .4s}.step.on{display:block}
+.opt{display:block;padding:7px 12px;margin:4px 0;border:2px solid var(--br);border-radius:10px;cursor:pointer;background:#fff}
+.opt:hover{background:#d5f4f3}.opt input{margin-right:8px}
+.ok{background:#cdeccb!important;border-color:var(--sg)}.no{background:#ffd3cf!important;border-color:var(--co)}
+textarea{width:100%;min-height:90px;border:3px solid var(--br);border-radius:10px;padding:8px;font:inherit;background:#fff}
+.res{font-family:'Fredoka';font-size:3.4rem;color:var(--co)}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}.dots i{width:12px;height:12px;border-radius:50%;background:#ccb;border:2px solid var(--br)}.dots i.on{background:var(--co)}
+.lozenge{display:flex;gap:6px;justify-content:center;margin:10px 0}.lozenge i{width:22px;height:22px;transform:rotate(45deg);border:2px solid var(--br)}
+.hid{display:none}
+@media(max-width:600px){.page{padding:12px}.fl{width:60px;height:60px}}
+</style></head><body>
+<div id="top"><button onclick="go('menu')">☰ Menu</button><span id="ind">Beranda</span><div id="bar"><i></i></div><span id="pct">0%</span></div>
+
+<section class="page on" id="home"><div class="poster">
+<div class="lozenge"><i style="background:var(--co)"></i><i style="background:var(--tq)"></i><i style="background:var(--mu)"></i><i style="background:var(--pk)"></i><i style="background:var(--bl)"></i></div>
+<h1>POLINOMIAL</h1><h3 class="sub" style="color:var(--pu)">Media Pembelajaran Interaktif Matematika</h3>
+<p><span class="tag">SMA Kelas XII</span> · Suku Banyak</p>
+<div class="m" style="font-size:1.4rem">P(x) = aₙxⁿ + … + a₁x + a₀</div>
+<button class="btn" onclick="go('menu')">MULAI BELAJAR ✿</button></div></section>
+
+<section class="page" id="menu"><div class="card"><h2>Menu Utama ✿</h2><p class="sub">Pilih petualangan belajarmu hari ini!</p>
+<div class="menu">
+<button class="btn" onclick="go('tujuan')">🎯 Tujuan Pembelajaran</button>
+<button class="btn t" onclick="go('materi')">📖 Materi Pembelajaran</button>
+<button class="btn y" onclick="go('contoh')">💡 Contoh Soal</button>
+<button class="btn b" onclick="go('latihan')">✏️ Latihan Soal</button>
+<button class="btn p" onclick="go('refleksi')">🌼 Refleksi</button>
+<button class="btn" style="background:var(--sg)" onclick="go('profil')">👤 Profil Pengembang</button></div></div></section>
+
+<section class="page" id="tujuan"><div class="card"><h2>🎯 Tujuan Pembelajaran</h2><p>Setelah belajar, kamu diharapkan mampu:</p><div id="tj"></div>
+<button class="btn" onclick="go('menu')">← Menu</button><button class="btn t" onclick="go('materi')">Ke Materi →</button></div></section>
+
+<section class="page" id="materi"><div class="card"><div class="dots" id="md"></div><h2 id="mt"></h2><button class="btn y" style="font-size:.85rem" onclick="tg()">👁 Tampilkan/Sembunyikan Contoh</button><div id="mb"></div>
+<div class="nav"><button class="btn b" onclick="mv(-1)">← Sebelumnya</button><button class="btn" onclick="go('menu')">Menu</button><button class="btn t" id="mn" onclick="mv(1)">Berikutnya →</button></div></div></section>
+
+<section class="page" id="contoh"><div class="card"><h2>💡 Contoh Soal & Pembahasan</h2><p>Coba kerjakan dulu, lalu buka pembahasan langkah demi langkah.</p></div><div id="cs"></div><button class="btn" onclick="go('menu')">← Menu</button><button class="btn b" onclick="go('latihan')">Latihan →</button></section>
+
+<section class="page" id="latihan"><div class="card"><h2>✏️ Latihan Soal</h2><p>7 pilihan ganda + 3 esai · tiap soal 10 poin · total 100.</p><div id="lp">Terjawab: 0/10</div></div><div id="ls"></div>
+<div class="card"><button class="btn" onclick="fin()">✔ SELESAI</button> <button class="btn" onclick="go('menu')">Menu</button></div><div id="hasil"></div></section>
+
+<section class="page" id="refleksi"><div class="card"><h2>🌼 Refleksi Pembelajaran</h2><div id="rf"></div><button class="btn t" onclick="svr()">Simpan Refleksi</button> <span id="rm"></span><br><button class="btn" onclick="go('penutup')">Selesai →</button></div></section>
+
+<section class="page" id="profil"><div class="card"><h2>👤 Profil Pengembang</h2><p><b>Nama:</b> [isi nama pengembang]<br><b>Sekolah/Instansi:</b> [isi sekolah]<br><b>Mata pelajaran:</b> Matematika SMA Kelas XII<br><b>Materi:</b> Suku Banyak (Polinomial)</p><button class="btn" onclick="go('menu')">← Menu</button></div></section>
+
+<section class="page" id="penutup"><div class="card" style="text-align:center"><h2>Terima Kasih! ✿</h2><p class="sub" style="font-size:1.3rem">“Matematika bukan tentang kecepatan, tetapi tentang ketekunan dan rasa ingin tahu. Terus berlatih, kamu pasti bisa!”</p><button class="btn" onclick="go('menu')">Kembali ke Menu Utama</button></div></section>
+
+<script>
+const $=s=>document.querySelector(s);
+const fl=()=>`<svg class="fl" viewBox="0 0 100 100">${[0,72,144,216,288].map((a,i)=>`<ellipse cx="50" cy="26" rx="11" ry="20" fill="${['#EF4B91','#E9B52F','#20B8B5','#E97835','#354C9A'][i]}" transform="rotate(${a} 50 50)"/>`).join('')}<circle cx="50" cy="50" r="10" fill="#E94B43" stroke="#432B27" stroke-width="3"/></svg>`;
+document.querySelectorAll('.card,#home').forEach(c=>c.insertAdjacentHTML('afterbegin',fl().replace('class="fl"','class="fl tl"')+fl().replace('class="fl"','class="fl tr"')));
+const names={home:'Beranda',menu:'Menu',tujuan:'Tujuan',materi:'Materi',contoh:'Contoh Soal',latihan:'Latihan',refleksi:'Refleksi',profil:'Profil',penutup:'Penutup'};
+const vis=new Set();
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$('#'+id).classList.add('on');vis.add(id);$('#ind').textContent='Halaman: '+names[id];
+ const p=Math.round(100*(['tujuan','materi','contoh','latihan','refleksi'].filter(x=>vis.has(x)).length)/5);$('#bar i').style.width=p+'%';$('#pct').textContent=p+'%';scrollTo(0,0)}
+const TJ=['Memahami pengertian, bentuk umum, dan unsur-unsur suku banyak.','Menentukan derajat, koefisien, variabel, konstanta, dan suku utama.','Menentukan kesamaan dua suku banyak berdasarkan kesamaan koefisien.','Menghitung nilai suku banyak dengan substitusi.','Menyelesaikan penjumlahan, pengurangan, dan perkalian suku banyak.','Menentukan hasil bagi dan sisa pembagian dengan cara bersusun dan Horner.','Menerapkan teorema sisa dan teorema faktor.'];
+$('#tj').innerHTML=TJ.map((t,i)=>`<div class="ex"><span class="tag">${i+1}</span> ${t}</div>`).join('');
+const M=[
+['1. Pengertian Suku Banyak',`<p>Suku banyak (polinomial) adalah bentuk aljabar dengan variabel berpangkat <b>bilangan bulat tak negatif</b>.</p><div class="m">P(x) = aₙxⁿ + aₙ₋₁xⁿ⁻¹ + … + a₁x + a₀, &nbsp; aₙ ≠ 0, n ∈ bilangan cacah</div><p><b>Syarat:</b> pangkat variabel bulat ≥ 0; tidak ada variabel di penyebut atau di dalam akar.</p><div class="ex"><b>Polinomial:</b> 3x² − 5x + 1 ; 7x⁴ ; 9<br><b>Bukan polinomial:</b> x⁻² + 1 (pangkat negatif) ; √x + 2 (pangkat ½) ; 1/x + 3 (variabel di penyebut)</div>`],
+['2. Unsur-Unsur Suku Banyak',`<p>Perhatikan <b>P(x) = 4x³ − 5x² + 2x − 7</b>.</p><table><tr><th>Unsur</th><th>Pada contoh</th></tr><tr><td>Variabel</td><td>x</td></tr><tr><td>Suku</td><td>4x³, −5x², 2x, −7</td></tr><tr><td>Koefisien</td><td>4, −5, 2</td></tr><tr><td>Konstanta</td><td>−7</td></tr><tr><td>Derajat</td><td>3 (pangkat tertinggi)</td></tr><tr><td>Suku utama</td><td>4x³</td></tr><tr><td>Koefisien utama</td><td>4</td></tr></table>`],
+['3. Kesamaan Suku Banyak',`<p>Dua suku banyak <b>sama</b> (≡) jika derajatnya sama dan koefisien suku-suku sederajat sama.</p><div class="m">ax² + bx + c ≡ px² + qx + r ⇔ a = p, b = q, c = r</div><div class="ex"><b>Contoh:</b> (a+1)x² + (b−2)x + 3 ≡ 4x² + 5x + c<br>a + 1 = 4 → <b>a = 3</b><br>b − 2 = 5 → <b>b = 7</b><br>c = 3 → <b>c = 3</b></div>`],
+['4. Nilai Suku Banyak',`<p>Nilai suku banyak P(x) untuk x = k ditulis P(k), diperoleh dengan <b>substitusi</b> x diganti k.</p><div class="ex"><b>Contoh:</b> P(x) = 2x³ − x² + 3x − 4<br>P(2) = 2(8) − 4 + 6 − 4 = 16 − 4 + 6 − 4 = <b>14</b><br>P(−1) = 2(−1) − 1 − 3 − 4 = −2 − 1 − 3 − 4 = <b>−10</b></div>`],
+['5. Operasi Aljabar Suku Banyak',`<p><b>Penjumlahan/pengurangan:</b> jumlahkan/kurangkan koefisien suku sederajat. <b>Perkalian:</b> kalikan tiap suku, lalu sederhanakan. Derajat hasil kali = jumlah derajat.</p><div class="ex">A = 3x² + 2x − 1, B = x² − 4x + 5<br>A + B = 4x² − 2x + 4<br>A − B = 2x² + 6x − 6<br>(x+2)(x²−3x+1) = x³ − 3x² + x + 2x² − 6x + 2 = <b>x³ − x² − 5x + 2</b></div><p>Sifat: komutatif (A+B=B+A, A·B=B·A), asosiatif, dan distributif A(B+C)=AB+AC.</p>`],
+['6. Pembagian Suku Banyak',`<p>P(x) dibagi H(x) menghasilkan hasil bagi Q(x) dan sisa S(x):</p><div class="m">P(x) = H(x)·Q(x) + S(x), derajat S &lt; derajat H</div><div class="ex"><b>Contoh:</b> (2x³ − 3x² + x + 5) : (x − 2)<br><b>Cara bersusun:</b><br>2x³ − 3x² + x + 5 − 2x²(x−2) = x² + x + 5<br>x² + x + 5 − x(x−2) = 3x + 5<br>3x + 5 − 3(x−2) = <b>11</b> (sisa)<br>Hasil bagi: 2x² + x + 3</div><div class="ex"><b>Cara Horner</b> (pembagi x − k, k = 2)<table><tr><td>k=2</td><td>2</td><td>−3</td><td>1</td><td>5</td></tr><tr><td></td><td></td><td>4</td><td>2</td><td>6</td></tr><tr><td></td><td>2</td><td>1</td><td>3</td><td><b>11</b></td></tr></table>Hasil bagi 2x² + x + 3, sisa 11 (sama dengan cara bersusun).</div><p>Horner lebih ringkas, tetapi hanya untuk pembagi linear; cara bersusun berlaku untuk pembagi berderajat berapa pun.</p>`],
+['7. Teorema Sisa dan Teorema Faktor',`<p><b>Teorema sisa:</b> P(x) dibagi (x − k) bersisa <b>P(k)</b>. Dibagi (ax − b) bersisa <b>P(b/a)</b>.</p><p><b>Teorema faktor:</b> (x − k) faktor dari P(x) ⇔ <b>P(k) = 0</b>.</p><div class="ex"><b>Contoh:</b> P(x) = x³ − 2x² − 5x + 6<br>P(1) = 1 − 2 − 5 + 6 = 0, jadi (x − 1) faktor.<br>Horner k = 1: 1, −2, −5, 6 → 1, −1, −6, 0. Hasil bagi x² − x − 6 = (x − 3)(x + 2).<br>P(x) = (x − 1)(x − 3)(x + 2); akar-akarnya 1, 3, −2.</div>`]];
+let mi=0;
+$('#md').innerHTML=M.map(()=>'<i></i>').join('');
+function rm(){$('#mt').textContent=M[mi][0];$('#mb').innerHTML=M[mi][1];[...$('#md').children].forEach((d,i)=>d.classList.toggle('on',i<=mi));$('#mn').textContent=mi==M.length-1?'Ke Contoh Soal →':'Berikutnya →';$('#ind').textContent='Materi '+(mi+1)+'/7'}
+function mv(d){if(mi+d>=M.length){go('contoh');return}if(mi+d<0){go('tujuan');return}mi+=d;rm();scrollTo(0,0)}
+function tg(){document.querySelectorAll('#mb .ex').forEach(e=>e.classList.toggle('hid'))}
+rm();
+const C=[
+['Tentukan derajat, koefisien utama, dan konstanta dari P(x) = −2x⁵ + 3x³ − x + 8.',['Diketahui: P(x) = −2x⁵ + 3x³ − x + 8.','Derajat = pangkat tertinggi = <b>5</b>.','Koefisien utama = koefisien x⁵ = <b>−2</b>; konstanta = <b>8</b>.']],
+['Tentukan a, b, c jika (a−1)x² + 2bx + 6 ≡ 5x² − 8x + 3c.',['Samakan koefisien suku sederajat.','a − 1 = 5 → <b>a = 6</b>; 2b = −8 → <b>b = −4</b>; 6 = 3c → <b>c = 2</b>.']],
+['Jika P(x) = x³ − 3x² + 2x − 5, hitung P(3).',['Substitusi x = 3.','P(3) = 27 − 27 + 6 − 5','P(3) = <b>1</b>.']],
+['Jika A = 2x² − x + 3 dan B = x − 2, tentukan A·B.',['A·B = (2x² − x + 3)(x − 2)','= 2x³ − 4x² − x² + 2x + 3x − 6','= <b>2x³ − 5x² + 5x − 6</b>.']],
+['Bagi 2x³ − 5x² + 3x + 4 oleh (x − 2) dengan Horner.',['k = 2; koefisien: 2, −5, 3, 4.','Baris Horner: 2 → −5 + 4 = −1 → 3 − 2 = 1 → 4 + 2 = 6.','Hasil bagi <b>2x² − x + 1</b>, sisa <b>6</b>.']],
+['Tentukan sisa x³ + 2x² − 3x + 4 dibagi (x + 2).',['Teorema sisa: k = −2.','P(−2) = −8 + 8 + 6 + 4','Sisa = <b>10</b>.']],
+['Buktikan (x − 3) faktor dari x³ − 2x² − 5x + 6? Cek dahulu.',['Faktor jika P(3) = 0.','P(3) = 27 − 18 − 15 + 6 = 0.','P(3) = 0 sehingga (x − 3) <b>adalah faktor</b>.']]];
+$('#cs').innerHTML=C.map((c,i)=>`<div class="card"><span class="tag">Contoh ${i+1}</span><p><b>${c[0]}</b></p><button class="btn y" onclick="st(${i})">Langkah berikutnya ▶</button><button class="btn" onclick="hd(${i})">Sembunyikan</button><div id="c${i}">${c[1].map(s=>`<div class="ex step">${s}</div>`).join('')}</div></div>`).join('');
+function st(i){const s=[...document.querySelectorAll('#c'+i+' .step:not(.on)')];if(s[0])s[0].classList.add('on')}
+function hd(i){document.querySelectorAll('#c'+i+' .step').forEach(s=>s.classList.remove('on'))}
+const Q=[
+['Derajat dan koefisien utama dari P(x) = 5x⁴ − 3x² + x − 9 adalah …',['3 dan 5','4 dan −3','4 dan 5','5 dan 4','4 dan −9'],2,'Pangkat tertinggi 4, koefisien x⁴ adalah 5.'],
+['Jika (a−2)x² + (b+3)x + 5 ≡ 3x² − x + c, maka a + b + c = …',['4','5','6','7','8'],2,'a=5, b=−4, c=5, jadi a+b+c = 6.'],
+['Jika P(x) = x³ − 4x² + 2x + 1, maka P(3) = …',['−5','−3','2','−2','0'],3,'27 − 36 + 6 + 1 = −2.'],
+['Jika f(x) = x² + 3x − 2 dan g(x) = 2x² − x + 4, maka 2f(x) − g(x) = …',['7x + 8','7x − 8','5x − 8','4x² + 5x','3x − 6'],1,'2f = 2x²+6x−4; 2f−g = 7x − 8.'],
+['Hasil bagi dan sisa (2x³ − 5x² + 3x + 4) : (x − 2) adalah …',['2x² + x + 1 dan 6','2x² − x + 1 dan −6','2x² − x − 1 dan 2','2x² + x − 1 dan 4','2x² − x + 1 dan 6'],4,'Horner k=2: 2, −1, 1, sisa 6.'],
+['Sisa pembagian P(x) = x³ + 2x² − 3x + 4 oleh (x + 2) adalah …',['10','6','2','−2','−10'],0,'P(−2) = −8 + 8 + 6 + 4 = 10.'],
+['Jika (x − 3) faktor dari P(x) = x³ − 2x² + ax + 6, maka a = …',['−7','−5','−3','3','5'],1,'P(3) = 27 − 18 + 3a + 6 = 15 + 3a = 0, a = −5.']];
+const E=[
+['Diketahui P(x) = 2x³ − 5x² + x − 3. Tentukan P(2) dan P(−1).','P(2) = 16 − 20 + 2 − 3 = −5.<br>P(−1) = −2 − 5 − 1 − 3 = −11.'],
+['Jika A(x) = 2x² − 3x + 1 dan B(x) = x − 4, tentukan A(x)·B(x).','(2x² − 3x + 1)(x − 4) = 2x³ − 8x² − 3x² + 12x + x − 4 = 2x³ − 11x² + 13x − 4.'],
+['Dengan Horner, bagi P(x) = x³ − 7x + 6 oleh (x − 2). Tentukan hasil bagi, sisa, lalu faktorkan P(x) sepenuhnya.','Koefisien 1, 0, −7, 6; k=2 → 1, 2, −3, sisa 0. Hasil bagi x² + 2x − 3 = (x+3)(x−1). Jadi P(x) = (x−2)(x−1)(x+3).']];
+const L='ABCDE';
+$('#ls').innerHTML=Q.map((q,i)=>`<div class="card"><span class="tag">${i+1}</span> ${q[0]}${q[1].map((o,j)=>`<label class="opt" id="o${i}${j}"><input type="radio" name="q${i}" value="${j}" onchange="cnt()">${L[j]}. ${o}</label>`).join('')}</div>`).join('')+E.map((e,i)=>`<div class="card"><span class="tag">${i+8}</span> ${e[0]}<textarea id="e${i}" oninput="cnt()" placeholder="Tulis langkah dan jawabanmu di sini…"></textarea></div>`).join('');
+function cnt(){let n=Q.filter((_,i)=>document.querySelector(`input[name=q${i}]:checked`)).length+E.filter((_,i)=>$('#e'+i).value.trim()).length;$('#lp').textContent='Terjawab: '+n+'/10';$('#ind').textContent='Latihan '+n+'/10'}
+function fin(){let s=0;Q.forEach((q,i)=>{const c=document.querySelector(`input[name=q${i}]:checked`);document.querySelectorAll(`input[name=q${i}]`).forEach(r=>r.disabled=true);$('#o'+i+q[2]).classList.add('ok');if(c&&+c.value==q[2])s++;else if(c)$('#o'+i+c.value).classList.add('no')});
+ $('#hasil').innerHTML=`<div class="card" style="text-align:center"><h2>Hasil Akhir</h2><div>Pilihan ganda: <b>${s}/7</b> = ${s*10} poin</div><p>Nilai esai dinilai dengan rubrik di bawah (pilih skor 0–10 tiap esai).</p><div class="res" id="tot">${s*10}</div><div id="fb"></div></div>
+ <div class="card"><h3>Kunci & Pembahasan PG</h3>${Q.map((q,i)=>`<div class="ex"><b>${i+1}.</b> Kunci: <b>${L[q[2]]}</b> — ${q[3]}</div>`).join('')}</div>
+ <div class="card"><h3>Pembahasan Esai</h3><p><b>Rubrik tiap esai (10 poin):</b> langkah/metode benar (0–5), perhitungan akurat (0–3), jawaban akhir benar (0–2).</p>${E.map((e,i)=>`<div class="ex"><b>${i+8}.</b> ${e[1]}<br>Skor esai ${i+8}: <select class="es" onchange="up(${s})">${[...Array(11).keys()].map(n=>`<option>${n}</option>`).join('')}</select></div>`).join('')}</div><button class="btn" onclick="go('refleksi')">Ke Refleksi →</button>`;
+ up(s);$('#hasil').scrollIntoView({behavior:'smooth'})}
+function up(s){let t=s*10;document.querySelectorAll('.es').forEach(e=>t+=+e.value);$('#tot').textContent=t;$('#fb').innerHTML=t>=85?'🌟 Luar biasa! Kamu menguasai suku banyak.':t>=70?'👍 Bagus! Ulangi bagian yang masih salah, terutama Horner dan teorema faktor.':t>=50?'🙂 Cukup. Pelajari lagi materi dan contoh soal, lalu coba latihan kembali.':'💪 Jangan menyerah! Mulai ulang dari materi dasar (unsur, nilai, dan operasi suku banyak).'}
+const R=['Apakah saya sudah memahami pengertian dan unsur-unsur suku banyak?','Apakah saya mampu menentukan derajat dan koefisien polinomial?','Apakah saya memahami cara menentukan kesamaan dua suku banyak?','Apakah saya mampu menghitung nilai suku banyak?','Apakah saya dapat menyelesaikan operasi aljabar suku banyak?','Apakah saya sudah memahami pembagian polinomial dengan metode biasa dan Horner?','Apakah saya memahami penerapan teorema sisa dan teorema faktor?'];
+$('#rf').innerHTML=R.map((r,i)=>`<div class="ex"><b>${i+1}. ${r}</b><br>${['Sangat Paham','Cukup Paham','Masih Perlu Belajar'].map(o=>`<label style="margin-right:12px"><input type="radio" name="r${i}" value="${o}"> ${o}</label>`).join('')}</div>`).join('')+`<div class="ex"><b>8. Materi apa yang menurut saya paling sulit dipahami?</b><textarea id="r7"></textarea></div><div class="ex"><b>9. Apa yang akan saya lakukan untuk meningkatkan pemahaman saya?</b><textarea id="r8"></textarea></div><div class="ex"><b>Kesan, kesulitan, dan pengalaman belajarku:</b><textarea id="r9"></textarea></div>`;
+function svr(){const d={};R.forEach((_,i)=>{const c=document.querySelector(`input[name=r${i}]:checked`);d['r'+i]=c?c.value:''});['r7','r8','r9'].forEach(k=>d[k]=$('#'+k).value);try{localStorage.setItem('refPolinomial',JSON.stringify(d))}catch(e){}$('#rm').textContent='✔ Refleksi tersimpan!'}
+</script></body></html>
